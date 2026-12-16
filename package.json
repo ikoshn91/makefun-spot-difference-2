@@ -1,0 +1,12 @@
+{
+  "name": "twin-lanterns",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Twin Lanterns — a spot-the-difference game across eight illustrated postcards, built for the make.fun best-spot-the-difference-game bounty.",
+  "license": "MIT",
+  "scripts": {
+    "serve": "node serve.ts",
+    "hand-in": "node main.ts"
+  }
+}
