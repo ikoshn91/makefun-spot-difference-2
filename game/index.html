@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <button id="btn-map" class="pill-btn" title="Level map (Esc)">&#8592; Map</button>
+    <div id="title-block">
+      <div id="scene-kicker">POSTCARD 1 &middot; THE LITTLE PORT</div>
+      <h1 id="scene-title">Lantern Harbor at Dusk</h1>
+    </div>
+    <div id="top-actions">
+      <button id="btn-lens" class="pill-btn toggle" title="Magnifier lens (M)">&#128269; Lens</button>
+      <button id="btn-sound" class="pill-btn toggle on" title="Sound on/off">&#128266; Sound</button>
+      <button id="btn-pause" class="pill-btn" title="Pause (P)">&#10073;&#10073; Pause</button>
+    </div>
+  </header>
+
+  <section id="hud">
+    <div class="hud-card" id="hud-score">
+      <span class="hud-label">SCORE</span>
+      <span class="hud-value" id="score-value">0</span>
+      <span class="hud-sub" id="combo-value">Combo &times;1</span>
+    </div>
+    <div class="hud-card" id="hud-counter">
+      <span id="counter-text">0 of 10 found &middot; 10 remain</span>
+      <div id="progress-dots"></div>
+    </div>
+    <div class="hud-card" id="hud-time">
+      <span class="hud-label">TIME</span>
+      <span class="hud-value" id="time-value">3:00</span>
+      <div id="time-bar"><div id="time-bar-fill"></div></div>
+    </div>
+    <div class="hud-card" id="hud-hearts">
+      <span class="hud-label">HEARTS</span>
+      <span id="hearts-value">&#10084;&#10084;&#10084;</span>
+      <span class="hud-sub" id="mistakes-value">no mistakes</span>
+    </div>
+    <button id="btn-hint" title="Hint (H)"><span id="hint-bulb">&#128161;</span> Hint <span id="hint-count">3</span></button>
+  </section>
+
+  <main id="stage">
+    <figure class="panel-wrap" id="wrap-original">
+      <figcaption class="panel-tag tag-original">ORIGINAL</figcaption>
+      <div class="panel" id="panel-original"></div>
+    </figure>
+    <div id="vs-badge">vs</div>
+    <figure class="panel-wrap" id="wrap-twin">
+      <figcaption class="panel-tag tag-twin">TWIN</figcaption>
+      <div class="panel" id="panel-twin"></div>
+    </figure>
+    <div id="lens" hidden><div id="lens-inner"></div></div>
+    <div id="crosshair" hidden></div>
+  </main>
+
+  <footer id="footer">
+    <span>Click a difference on <strong>either</strong> picture &middot; glowing rings mark your finds on both</span>
+    <span id="keys-hint"><kbd>&#8592;&#8593;&#8595;&#8594;</kbd> crosshair <kbd>Enter</kbd> mark <kbd>H</kbd> hint <kbd>M</kbd> lens <kbd>P</kbd> pause</span>
+  </footer>
+
+  <div id="toast" hidden></div>
+  <canvas id="confetti"></canvas>
+
+  <section id="screen-map" class="screen" hidden>
+    <div class="screen-inner">
+      <div id="map-head">
+        <div>
+          <div class="screen-kicker">TWIN LANTERNS &middot; SPOT THE DIFFERENCE</div>
+          <h2>Choose a postcard</h2>
+          <p id="map-sub">Eight illustrated scenes, 8–10 hidden differences each. Find them all before the lanterns dim.</p>
+        </div>
+        <div id="difficulty-box">
+          <span class="hud-label">DIFFICULTY</span>
+          <div id="difficulty-row">
+            <button data-diff="relaxed" class="diff-btn">Relaxed</button>
+            <button data-diff="timed" class="diff-btn on">Timed</button>
+            <button data-diff="expert" class="diff-btn">Expert</button>
+          </div>
+          <span id="difficulty-note">3:00 per postcard &middot; 3 hearts &middot; 3 hints</span>
+        </div>
+      </div>
+      <div id="map-grid"></div>
+      <p id="map-foot">Keyboard: arrows move the crosshair, Enter marks a difference, H hint, M lens, P pause.</p>
+    </div>
+  </section>
+
+  <div id="dialog-backdrop" hidden>
+    <div id="dialog" role="dialog" aria-modal="true">
+      <div id="dialog-stars"></div>
+      <h2 id="dialog-title">Postcard complete!</h2>
+      <p id="dialog-sub"></p>
+      <table id="dialog-breakdown"></table>
+      <div id="dialog-actions">
+        <button id="dialog-secondary" class="pill-btn">Level map</button>
+        <button id="dialog-primary" class="big-btn">Next postcard &#8594;</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
